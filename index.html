@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merry Christmas Eira</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+ <button class="letter-btn" id="openLetter" aria-label="Open message">
+  <img src="letter.png" class="closed-letter" alt="Closed letter">
+  <img src="letter-open.png" class="open-letter" alt="Open letter">
+  <span class="press-text">press me</span>
+</button>
+ 
+
+  <div class="overlay" id="letterOverlay">
+  <div class="image-popup">
+    <button class="close-btn" id="closeLetter">&times;</button>
+    <img src="paper-bg1.png" alt="Christmas message">
+
+  </div>
+</div>
+
+  
+
+  <script>
+    const openBtn = document.getElementById('openLetter');
+    const closeBtn = document.getElementById('closeLetter');
+    const overlay = document.getElementById('letterOverlay');
+
+    openBtn.addEventListener('click', () => {
+      overlay.style.display = 'flex';
+    });
+
+    closeBtn.addEventListener('click', () => {
+      overlay.style.display = 'none';
+    });
+
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay) {
+        overlay.style.display = 'none';
+      }
+    });
+  </script>
+
+  <audio id="bg-audio" loop>
+  <source src="MerryChristmas.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById("bg-audio");
+
+  audio.volume = 0.1;
+
+  document.addEventListener("click", () => {
+    audio.play();
+  }, { once: true });
+</script>
+</body>
+</html>
