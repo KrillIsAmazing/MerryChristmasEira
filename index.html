@@ -26,24 +26,36 @@
   
 
   <script>
-    const openBtn = document.getElementById('openLetter');
-    const closeBtn = document.getElementById('closeLetter');
-    const overlay = document.getElementById('letterOverlay');
+  const openBtn = document.getElementById('openLetter');
+  const closeBtn = document.getElementById('closeLetter');
+  const overlay = document.getElementById('letterOverlay');
 
-    openBtn.addEventListener('click', () => {
+  // Set your case-sensitive secret password here
+  const secretPassword = "Eira";
+
+  openBtn.addEventListener('click', () => {
+    const userInput = prompt("Enter the secret password to open the letter:");
+
+    if (userInput === null) return;
+
+    // Exact match (still trims accidental leading/trailing spaces)
+    if (userInput.trim() === secretPassword) {
       overlay.style.display = 'flex';
-    });
+    } else {
+      alert("Wrong password! Try again.");
+    }
+  });
 
-    closeBtn.addEventListener('click', () => {
+  closeBtn.addEventListener('click', () => {
+    overlay.style.display = 'none';
+  });
+
+  overlay.addEventListener('click', (event) => {
+    if (event.target === overlay) {
       overlay.style.display = 'none';
-    });
-
-    overlay.addEventListener('click', (event) => {
-      if (event.target === overlay) {
-        overlay.style.display = 'none';
-      }
-    });
-  </script>
+    }
+  });
+</script>
 
   <audio id="bg-audio" loop>
   <source src="MerryChristmas.mp3" type="audio/mpeg">
