@@ -25,12 +25,12 @@
 
   
 
-  <script>
+ <script>
   const openBtn = document.getElementById('openLetter');
   const closeBtn = document.getElementById('closeLetter');
   const overlay = document.getElementById('letterOverlay');
 
-  // Set your case-sensitive secret password here
+  // Case-sensitive secret password
   const secretPassword = "1L0v3K0p!AnDFooD";
 
   openBtn.addEventListener('click', () => {
@@ -38,7 +38,6 @@
 
     if (userInput === null) return;
 
-    // Exact match (still trims accidental leading/trailing spaces)
     if (userInput.trim() === secretPassword) {
       overlay.style.display = 'flex';
     } else {
