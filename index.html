@@ -1,73 +1,64 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Merry Christmas Eira</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-
- <button class="letter-btn" id="openLetter" aria-label="Open message">
-  <img src="letter.png" class="closed-letter" alt="Closed letter">
-  <img src="letter-open.png" class="open-letter" alt="Open letter">
-  <span class="press-text">press me</span>
-</button>
- 
+  <button class="letter-btn" id="openLetter" aria-label="Open message">
+    <img src="letter.png" class="closed-letter" alt="Closed letter">
+    <img src="letter-open.png" class="open-letter" alt="Open letter">
+    <span class="press-text">press me</span>
+  </button>
 
   <div class="overlay" id="letterOverlay">
-  <div class="image-popup">
-    <button class="close-btn" id="closeLetter">&times;</button>
-    <img src="paper-bg1.png" alt="Christmas message">
-    <img src="paper-bg.png" alt="christmas">
-
+    <div class="image-popup">
+      <button class="close-btn" id="closeLetter" aria-label="Close letter">&times;</button>
+      <img src="paper-bg1.png" alt="Christmas message">
+      <img src="paper-bg.png" alt="Christmas">
+    </div>
   </div>
-</div>
 
-  
+  <audio id="bg-audio" loop preload="auto">
+    <source src="MerryChristmas.mp3" type="audio/mpeg">
+  </audio>
 
- <script>
-  const openBtn = document.getElementById('openLetter');
-  const closeBtn = document.getElementById('closeLetter');
-  const overlay = document.getElementById('letterOverlay');
+  <script>
+    const openBtn = document.getElementById('openLetter');
+    const closeBtn = document.getElementById('closeLetter');
+    const overlay = document.getElementById('letterOverlay');
+    const audio = document.getElementById('bg-audio');
 
-  // Case-sensitive secret password
-  const secretPassword = "1L0v3K0p!AnDFooD";
+    // Case-sensitive secret password
+    const secretPassword = "1L0v3K0p!AnDFooD";
+    audio.volume = 0.1;
 
-  openBtn.addEventListener('click', () => {
-    const userInput = prompt("Enter the secret password to open the letter:");
+    openBtn.addEventListener('click', () => {
+      audio.play().catch(() => {});
 
-    if (userInput === null) return;
+      const userInput = prompt("Enter the secret password to open the letter:");
+      if (userInput === null) return;
 
-    if (userInput.trim() === secretPassword) {
-      overlay.style.display = 'flex';
-    } else {
-      alert("Wrong password! Try again.");
-    }
-  });
+      if (userInput.trim() === secretPassword) {
+        overlay.classList.add('show');
+      } else {
+        alert("Wrong password! Try again.");
+      }
+    });
 
-  closeBtn.addEventListener('click', () => {
-    overlay.style.display = 'none';
-  });
+    closeBtn.addEventListener('click', () => {
+      overlay.classList.remove('show');
+    });
 
-  overlay.addEventListener('click', (event) => {
-    if (event.target === overlay) {
-      overlay.style.display = 'none';
-    }
-  });
-</script>
-  <audio id="bg-audio" loop>
-  <source src="MerryChristmas.mp3" type="audio/mpeg">
-</audio>
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay) {
+        overlay.classList.remove('show');
+      }
+    });
+  </script>
 
-<script>
-  const audio = document.getElementById("bg-audio");
-
-  audio.volume = 0.1;
-
-  document.addEventListener("click", () => {
-    audio.play();
-  }, { once: true });
-</script>
 </body>
 </html>
